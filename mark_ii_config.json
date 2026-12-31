@@ -1,0 +1,18 @@
+{
+  "armor_id": "mark_ii",
+  "display_name": "Mark II",
+  "material": "polished_titanium_silver",
+  "components": [
+    "Helmet",
+    "Torso",
+    "ArcReactor",
+    "LeftArm",
+    "RightArm",
+    "LeftLeg",
+    "RightLeg",
+    "BootThrusters",
+    "RightRepulsor"
+  ],
+  "recommended_mesh_format": ".glb",
+  "target_polycount_mobile": 12000
+}

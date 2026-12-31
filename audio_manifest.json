@@ -1,0 +1,10 @@
+{
+  "jarvis_tts_enabled": true,
+  "channels": {
+    "reactor_hum": "procedural_or_ogg",
+    "repulsor_blast": "procedural_or_ogg",
+    "thruster_loop": "procedural_or_ogg",
+    "icing_alert": "procedural_or_ogg",
+    "helmet_servo": "procedural_or_ogg"
+  }
+}

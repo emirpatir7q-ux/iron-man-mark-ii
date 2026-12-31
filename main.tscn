@@ -1,0 +1,141 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/mark_ii.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/jarvis_audio.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/holographic_hud.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/workshop.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/armor.tscn" id="7"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_Player"]
+radius = 0.45
+height = 1.9
+
+[node name="Main" type="Node3D"]
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Workshop" parent="." instance=ExtResource("6")]
+
+[node name="JarvisAudio" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="MarkII" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MarkII"]
+shape = SubResource("Shape_Player")
+
+[node name="ThirdPersonCam" type="Camera3D" parent="MarkII"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 2.2, 4.8)
+current = true
+
+[node name="FirstPersonCam" type="Camera3D" parent="MarkII"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -0.25)
+
+[node name="ArmorModel" parent="MarkII" instance=ExtResource("7")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HolographicHUD" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("5")
+player_path = NodePath("../MarkII")
+
+[node name="BtnFlight" type="Button" parent="TouchControls"]
+offset_left = 1040.0
+offset_top = 560.0
+offset_right = 1140.0
+offset_bottom = 610.0
+text = "FLIGHT"
+
+[node name="BtnCam" type="Button" parent="TouchControls"]
+offset_left = 1155.0
+offset_top = 560.0
+offset_right = 1255.0
+offset_bottom = 610.0
+text = "CAM"
+
+[node name="BtnRepulsor" type="Button" parent="TouchControls"]
+offset_left = 1040.0
+offset_top = 625.0
+offset_right = 1140.0
+offset_bottom = 675.0
+text = "BLAST"
+
+[node name="BtnRepair" type="Button" parent="TouchControls"]
+offset_left = 1155.0
+offset_top = 625.0
+offset_right = 1255.0
+offset_bottom = 675.0
+text = "DE-ICE"
+
+[node name="BtnAscend" type="Button" parent="TouchControls"]
+offset_left = 1040.0
+offset_top = 495.0
+offset_right = 1140.0
+offset_bottom = 545.0
+text = "UP"
+
+[node name="BtnDescend" type="Button" parent="TouchControls"]
+offset_left = 1155.0
+offset_top = 495.0
+offset_right = 1255.0
+offset_bottom = 545.0
+text = "DOWN"
+
+[node name="BtnFwd" type="Button" parent="TouchControls"]
+offset_left = 95.0
+offset_top = 510.0
+offset_right = 165.0
+offset_bottom = 560.0
+text = "FWD"
+
+[node name="BtnBack" type="Button" parent="TouchControls"]
+offset_left = 95.0
+offset_top = 630.0
+offset_right = 165.0
+offset_bottom = 680.0
+text = "BACK"
+
+[node name="BtnLeft" type="Button" parent="TouchControls"]
+offset_left = 20.0
+offset_top = 570.0
+offset_right = 90.0
+offset_bottom = 620.0
+text = "LEFT"
+
+[node name="BtnRight" type="Button" parent="TouchControls"]
+offset_left = 170.0
+offset_top = 570.0
+offset_right = 240.0
+offset_bottom = 620.0
+text = "RIGHT"
+
+[connection signal="pressed" from="TouchControls/BtnFlight" to="TouchControls" method="_on_flight_pressed"]
+[connection signal="pressed" from="TouchControls/BtnCam" to="TouchControls" method="_on_cam_pressed"]
+[connection signal="pressed" from="TouchControls/BtnRepulsor" to="TouchControls" method="_on_repulsor_pressed"]
+[connection signal="pressed" from="TouchControls/BtnRepair" to="TouchControls" method="_on_repair_pressed"]
+[connection signal="button_down" from="TouchControls/BtnAscend" to="TouchControls" method="_on_ascend_down"]
+[connection signal="button_up" from="TouchControls/BtnAscend" to="TouchControls" method="_on_ascend_up"]
+[connection signal="button_down" from="TouchControls/BtnDescend" to="TouchControls" method="_on_descend_down"]
+[connection signal="button_up" from="TouchControls/BtnDescend" to="TouchControls" method="_on_descend_up"]
+[connection signal="button_down" from="TouchControls/BtnFwd" to="TouchControls" method="_on_fwd_down"]
+[connection signal="button_up" from="TouchControls/BtnFwd" to="TouchControls" method="_on_move_up"]
+[connection signal="button_down" from="TouchControls/BtnBack" to="TouchControls" method="_on_back_down"]
+[connection signal="button_up" from="TouchControls/BtnBack" to="TouchControls" method="_on_move_up"]
+[connection signal="button_down" from="TouchControls/BtnLeft" to="TouchControls" method="_on_left_down"]
+[connection signal="button_up" from="TouchControls/BtnLeft" to="TouchControls" method="_on_move_up"]
+[connection signal="button_down" from="TouchControls/BtnRight" to="TouchControls" method="_on_right_down"]
+[connection signal="button_up" from="TouchControls/BtnRight" to="TouchControls" method="_on_move_up"]

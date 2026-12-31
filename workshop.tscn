@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.14, 0.16, 0.2, 1)
+metallic = 0.45
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_Platform"]
+albedo_color = Color(0.22, 0.25, 0.3, 1)
+metallic = 0.72
+roughness = 0.32
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="CylinderMesh" id="Mesh_Pad"]
+top_radius = 4.2
+bottom_radius = 4.8
+height = 0.35
+
+[node name="Workshop" type="Node3D"]
+
+[node name="FloorBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="FloorMesh" type="MeshInstance3D" parent="FloorBody"]
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_Floor")
+
+[node name="FloorShape" type="CollisionShape3D" parent="FloorBody"]
+shape = SubResource("Shape_Floor")
+
+[node name="ArmorPlatform" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+mesh = SubResource("Mesh_Pad")
+surface_material_override/0 = SubResource("Mat_Platform")
+
+[node name="WorkshopLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
+light_color = Color(0.82, 0.92, 1, 1)
+light_energy = 2.8
+omni_range = 28.0
